@@ -56,6 +56,8 @@ summary line:
 
 - A line starting with `ok:` means it worked, or that there was nothing to do. Mosyle shows
   **Success**.
+- A line starting with `skip:` means the Mac wasn't ready, for example because nobody was signed in.
+  Mosyle shows **Success**, and the next run tries again.
 - A line starting with `fail:` says what went wrong. Below it follows the full log file from the
   **What** row, so the details are right there in Mosyle. Mosyle shows **Failed**.
 - A Mac that hasn't run the script yet, for example because nobody signed in since you saved the
