@@ -1,0 +1,81 @@
+{
+  "nodes": {
+    "devenv": {
+      "locked": {
+        "dir": "src/modules",
+        "lastModified": 1796046393,
+        "narHash": "sha256-jrwG7p41P/SYlx1VuAjxIXhbUmRKZuuCKY8WQxaWcgU=",
+        "owner": "cachix",
+        "repo": "devenv",
+        "rev": "8563e0f9b205d7f96993a9981a6f3786d194a73b",
+        "type": "github"
+      },
+      "original": {
+        "dir": "src/modules",
+        "owner": "cachix",
+        "repo": "devenv",
+        "type": "github"
+      }
+    },
+    "kb-tooling": {
+      "locked": {
+        "lastModified": 1795698331,
+        "narHash": "sha256-zo7bzL/dkicS40XrE+LVwWbpxmOSxrlCg2VPZ5jPBfU=",
+        "ref": "refs/heads/main",
+        "rev": "86b16da30304495cbbc6d5015253d1b84e6666ea",
+        "revCount": 44,
+        "type": "git",
+        "url": "https://code.definedonce.com/definedonce/knowledge-base-tooling"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://code.definedonce.com/definedonce/knowledge-base-tooling"
+      }
+    },
+    "nixpkgs": {
+      "inputs": {
+        "nixpkgs-src": "nixpkgs-src"
+      },
+      "locked": {
+        "lastModified": 1794836948,
+        "narHash": "sha256-ofj/q3QY+ayuqmUkrplMypLuwatRkJCZB8dV8qJrgHE=",
+        "owner": "cachix",
+        "repo": "devenv-nixpkgs",
+        "rev": "958ba64a6f8820ccb96a433a2e28bfd5f5e91fd7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cachix",
+        "ref": "rolling",
+        "repo": "devenv-nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794644783,
+        "narHash": "sha256-3GnIGIy15bMduoS9RnWqKTmsJLWThla42UFtm0S7+us=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "5d2b81a7a3be3e2f832879028e4d60abbf58e9a0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "devenv": "devenv",
+        "kb-tooling": "kb-tooling",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

@@ -1,0 +1,17 @@
+[book]
+title = "Repo Template (changeme)"
+authors = []
+language = "en"
+src = "docs"
+
+[preprocessor.kb]
+command = "kb-check mdbook"
+
+[preprocessor.kb.document-metadata]
+show = ["provenance", "reviewers", "state"]
+
+[preprocessor.kb.decision-logs]
+
+[output.html]
+
+[output.linkcheck2]

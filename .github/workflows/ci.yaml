@@ -1,0 +1,10 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+
+jobs:
+  ci:
+    uses: cmn-community-code/actions/.github/workflows/ci.yaml@main
+    secrets: inherit
