@@ -9,4 +9,5 @@ metadata:
 
 # Summary
 
-- [Overview](<index.md>)
+- [CMN Installer](<index.md>)
+- [Nix Installer](<01_nix_installer/index.md>)

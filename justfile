@@ -10,3 +10,4 @@ docs:
 # Job that is run on every commit in CI
 ci:
     @kb-check lint docs
+    @find docs -name '*.sh' -exec shellcheck {} +

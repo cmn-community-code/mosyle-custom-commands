@@ -11,6 +11,7 @@ let
     pkgs.mdbook-linkcheck2
     pkgs.git
     pkgs.just
+    pkgs.shellcheck
     pkgs.jq
     pkgs.gh
     pkgs.kb-check
@@ -33,7 +34,7 @@ let
   '';
 in
 {
-  name = "repo-template-changeme";
+  name = "cmn-installer";
 
   packages = devPackages;
 

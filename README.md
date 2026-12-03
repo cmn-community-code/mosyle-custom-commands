@@ -1,3 +1,3 @@
-# repo-template
+# CMN Installer
 
-_change me_
+Read the [overview](./docs/index.md)
