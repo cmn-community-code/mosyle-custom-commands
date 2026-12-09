@@ -1,0 +1,41 @@
+name: nix-installer
+
+# macOS runners are slow and cost ten times as many minutes as Linux ones, so this only runs when the
+# installer changes, or by hand from the Actions tab.
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - docs/01_nix_installer/cc_nix_install.sh
+      - .github/workflows/nix-installer.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nix-installer-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  install:
+    name: install on macOS (Apple silicon)
+    # macos-15 runs on Apple silicon, like the CMN Macs.
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Mosyle runs the script as root. -H sets HOME to root's own, as on a managed Mac.
+      - name: First run installs Nix, devenv and git
+        run: sudo -H /bin/sh docs/01_nix_installer/cc_nix_install.sh
+
+      - name: Second run finds Nix and changes nothing
+        run: sudo -H /bin/sh docs/01_nix_installer/cc_nix_install.sh | grep '^Nix is already installed$'
+
+      # A fresh login shell without the runner's own shell config, like a colleague opening Terminal.
+      # git has to come from Nix, because the git that comes with macOS needs Apple's developer tools.
+      - name: devenv and git work in a new terminal
+        run: >-
+          env -i HOME="$HOME" ZDOTDIR="$RUNNER_TEMP" /bin/zsh -il -c
+          'devenv version && git --version && whence -p git | grep "^/nix/"'

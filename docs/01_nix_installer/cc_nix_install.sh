@@ -1,8 +1,9 @@
 #!/bin/sh
-# Installs Nix (multi-user) on a CMN Mac. Meant to be pasted into a Mosyle Custom Command.
+# Installs Nix (multi-user) on a CMN Mac, plus devenv and git for every user. Meant to be pasted into
+# a Mosyle Custom Command.
 # Documentation: docs/01_nix_installer/index.md in github.com/cmn-community-code/cmn-installer
 #
-# Safe to run again: when Nix is already installed, it changes nothing and exits 0.
+# Safe to run again: when Nix, devenv and git are already installed, it changes nothing and exits 0.
 # Details of every run end up in /Library/Logs/cmn-nix-install.log on the Mac.
 
 LOG=/Library/Logs/cmn-nix-install.log
@@ -24,27 +25,41 @@ fail() {
   exit 1
 }
 
-if [ -x "$NIX" ]; then
-  log "ok: Nix is already installed ($("$NIX" --version))"
-  exit 0
-fi
-
-# A previous failed install leaves these backups behind, and the Nix installer then refuses to run.
-# Cleaning that up by hand is safer than guessing here, so stop with a clear message instead.
-for rc in /etc/bashrc /etc/zshrc /etc/bash.bashrc; do
-  if [ -e "$rc.backup-before-nix" ]; then
-    fail "found $rc.backup-before-nix from an earlier failed install, contact Max"
-  fi
-done
-
-# Mosyle runs scripts as root, sometimes without HOME, and the Nix installer needs it.
+# Mosyle runs scripts as root, sometimes without HOME, and both the Nix installer and nix need it.
 export HOME="${HOME:-/var/root}"
 
-log "installing Nix, this takes a few minutes"
-if /usr/bin/curl --proto '=https' --tlsv1.2 -sSfL https://nixos.org/nix/install \
-  | /bin/sh -s -- --daemon --yes >> "$LOG" 2>&1 && [ -x "$NIX" ]; then
-  log "ok: installed $("$NIX" --version)"
-  exit 0
+if [ -x "$NIX" ]; then
+  log "Nix is already installed"
+else
+  # A previous failed install leaves these backups behind, and the Nix installer then refuses to
+  # run. Cleaning that up by hand is safer than guessing here, so stop with a clear message instead.
+  for rc in /etc/bashrc /etc/zshrc /etc/bash.bashrc; do
+    if [ -e "$rc.backup-before-nix" ]; then
+      fail "found $rc.backup-before-nix from an earlier failed install, contact max@definedonce.com"
+    fi
+  done
+
+  log "installing Nix, this takes a few minutes"
+  if ! /usr/bin/curl --proto '=https' --tlsv1.2 -sSfL https://nixos.org/nix/install \
+    | /bin/sh -s -- --daemon --yes >> "$LOG" 2>&1 || [ ! -x "$NIX" ]; then
+    fail "the Nix installer did not finish"
+  fi
 fi
 
-fail "the Nix installer did not finish"
+# This shell started before Nix existed, so it lacks the settings (such as where the HTTPS
+# certificates are) that new terminal windows get.
+# shellcheck source=/dev/null
+. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+
+# The default profile is on the PATH of every user on the Mac, so devenv and git work without
+# administrator rights and without anyone signing in first. The git that comes with macOS only works
+# after installing Apple's developer tools, which also needs an administrator. Adding packages that
+# are already there changes nothing, so this also completes a Mac that got Nix before this step
+# existed.
+log "adding devenv and git"
+if ! "$NIX" --extra-experimental-features 'nix-command flakes' profile add \
+  --profile /nix/var/nix/profiles/default nixpkgs#devenv nixpkgs#git >> "$LOG" 2>&1; then
+  fail "adding devenv and git to Nix did not work"
+fi
+
+log "ok: $("$NIX" --version), devenv and git are installed"

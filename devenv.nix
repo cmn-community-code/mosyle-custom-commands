@@ -38,6 +38,8 @@ in
 
   packages = devPackages;
 
+  cachix.pull = [ "definedonce" ];
+
   languages = {
     javascript = {
       enable = true;
